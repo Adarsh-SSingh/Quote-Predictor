@@ -59,16 +59,18 @@ The project covers the full workflow: text cleaning → tokenization → sequenc
 
 All three models share the same structure and differ only in the recurrent layer.
 
-| Model | Recurrent layer | Idea |
-|:-----:|:----------------|:-----|
-| 🔵 **Vanilla RNN** | `SimpleRNN(128)` | Simplest recurrent cell, fastest to run |
-| 🟣 **LSTM** | `LSTM(128)` | Gated memory, designed for longer dependencies |
-| 🩷 **GRU** | `GRU(128)` | Fewer gates than LSTM, lighter to train |
+| Model | Recurrent layer | Trainable parameters | Idea |
+|:-----:|:----------------|:--------------------:|:-----|
+| 🔵 **Vanilla RNN** | `SimpleRNN(128)` | 1,812,912 | Simplest recurrent cell, fastest to run |
+| 🟣 **LSTM** | `LSTM(128)` | 1,881,648 | Gated memory, designed for longer dependencies |
+| 🩷 **GRU** | `GRU(128)` | 1,859,120 | Fewer gates than LSTM, lighter to train |
+
+Most of the parameters are not in the recurrent layer: the embedding has 500,000 (10,000 × 50) and the output layer has 1,290,000 (128 × 10,000 + 10,000 biases). The recurrent layer adds only about 23K (RNN), 92K (LSTM) or 69K (GRU).
 
 ```text
 ┌─────────────────────────────────────────┐
 │  Embedding Layer                        │
-│  vocabulary  →  dim = 50                │
+│  input_dim = 10,000  →  dim = 50        │
 └──────────────────┬──────────────────────┘
                    │
 ┌──────────────────▼──────────────────────┐
@@ -78,7 +80,7 @@ All three models share the same structure and differ only in the recurrent layer
                    │
 ┌──────────────────▼──────────────────────┐
 │  Dense Layer                            │
-│  units = vocabulary size  →  softmax    │
+│  units = 10,000  →  softmax             │
 └─────────────────────────────────────────┘
 ```
 
@@ -98,16 +100,18 @@ All three models share the same structure and differ only in the recurrent layer
 
 ### 📈 Training results
 
-| Model | Train accuracy | Validation accuracy | Train loss |
-|:-----:|:--------------:|:-------------------:|:----------:|
-| 🔵 Vanilla RNN | 74.5% | 6.9% | 1.07 |
-| 🟣 LSTM | 73.6% | 7.5% | 1.20 |
-| 🩷 GRU | 76.2% | 7.4% | 1.01 |
+Values at epoch 100:
+
+| Model | Train accuracy | Validation accuracy | Train loss | Validation loss |
+|:-----:|:--------------:|:-------------------:|:----------:|:---------------:|
+| 🔵 Vanilla RNN | 74.5% | 6.7% | 1.08 | 11.42 |
+| 🟣 LSTM | 73.6% | 7.5% | 1.20 | 11.82 |
+| 🩷 GRU | 76.2% | 7.4% | 1.01 | 11.36 |
 
 **How to read this**
 
-- **The models memorise the training quotes.** Training accuracy is about 75% but validation accuracy is only about 7%. After 100 epochs with no early stopping or dropout, the networks fit the training sequences closely and generalise poorly. Next-word accuracy is also a harsh metric for open-ended text (many next words are acceptable), so the validation figure understates quality, but the size of the gap shows overfitting.
-- **The three models are close.** Validation accuracy differs by less than one point (6.9% to 7.5%), which is too small to rank them. GRU reached the lowest training loss (1.01).
+- **The models memorise the training quotes.** Training accuracy is about 75% but validation accuracy is only about 7%, and validation loss rose from about 6.6 in epoch 1 to above 11 by epoch 100 while training loss fell from about 6.8 to about 1. After 100 epochs with no early stopping or dropout, the networks fit the training sequences closely and generalise poorly. Next-word accuracy is also a harsh metric for open-ended text (many next words are acceptable), so the validation figure understates quality, but the size of the gap shows overfitting.
+- **The three models are close.** Validation accuracy differs by less than one point (6.7% to 7.5%), which is too small to rank them. GRU reached the lowest training loss (1.01) and LSTM the highest validation accuracy (7.5%).
 - **Output quality was judged by reading generated quotes,** not measured with a metric such as perplexity.
 
 ---
