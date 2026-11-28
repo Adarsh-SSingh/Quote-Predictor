@@ -1,39 +1,26 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=venom&color=0:0f0c29,50:6d28d9,100:8b5cf6&height=230&section=header&text=Quote%20Generator&fontSize=70&fontColor=ffffff&animation=scaleIn&fontAlignY=42&desc=Where%20words%20meet%20neural%20networks&descAlignY=66&descSize=18" width="100%" alt="Quote Generator banner" />
+<img src="assets/banner.svg" width="100%" alt="Quote Predictor Studio: next-word prediction with RNN, LSTM and GRU" />
 
-<a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3500&pause=1000&color=8B5CF6&center=true&vCenter=true&width=760&lines=Type+a+seed.+Pick+a+model.+Get+a+quote;RNN+%C2%B7+LSTM+%C2%B7+GRU+compared+on+3%2C038+quotes;85%2C271+training+sequences+%C2%B7+100+epochs+%C2%B7+Streamlit+app" alt="Typing animation" />
-</a>
+<br/>
 
 **A next-word prediction project: three recurrent neural networks (Vanilla RNN, LSTM, GRU) trained on 3,038 quotes, and a web app that writes a new quote from your seed text.**
 
-<p>
-  <a href="https://vani-verse-vault-quill-studio.onrender.com/"><img src="https://img.shields.io/badge/🚀_Live_Demo-Open_App-8b5cf6?style=for-the-badge&labelColor=0b1020" alt="Live Demo" /></a>
-  <a href="https://github.com/Adarsh-SSingh/Quote-Predictor"><img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
-</p>
+<br/>
 
-<p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white" alt="TensorFlow" />
-  <img src="https://img.shields.io/badge/Keras-D00000?style=flat-square&logo=keras&logoColor=white" alt="Keras" />
-  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit" />
-  <img src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white" alt="NumPy" />
-  <img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="Pandas" />
-  <img src="https://img.shields.io/badge/Deployed_on-Render-46E3B7?style=flat-square&logo=render&logoColor=black" alt="Render" />
-</p>
-
-<p>
-  <img src="https://img.shields.io/badge/Quotes-3%2C038-8b5cf6?style=flat-square" alt="Quotes" />
-  <img src="https://img.shields.io/badge/Training_sequences-85%2C271-00B8D4?style=flat-square" alt="Training sequences" />
-  <img src="https://img.shields.io/badge/Models-RNN_%C2%B7_LSTM_%C2%B7_GRU-FF2E63?style=flat-square" alt="Models" />
-</p>
+<a href="https://vani-verse-vault-quill-studio.onrender.com/"><img src="https://img.shields.io/badge/Try_it_live-8b5cf6?style=flat&logo=streamlit&logoColor=white" alt="Live Demo" /></a>
+<a href="https://github.com/Adarsh-SSingh/Quote-Predictor"><img src="https://img.shields.io/badge/Source_code-181717?style=flat&logo=github&logoColor=white" alt="GitHub" /></a>
+<img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white" alt="Python" />
+<img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=flat&logo=tensorflow&logoColor=white" alt="TensorFlow" />
+<img src="https://img.shields.io/badge/Keras-D00000?style=flat&logo=keras&logoColor=white" alt="Keras" />
+<img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white" alt="Streamlit" />
+<img src="https://img.shields.io/badge/Render-46E3B7?style=flat&logo=render&logoColor=black" alt="Render" />
 
 </div>
 
 ---
 
-## 📌 Overview
+## 💭 What it does
 
 Predicting the next word is the core task behind language models. This project builds it from scratch with recurrent networks: clean a quotes dataset, turn every quote into many "words so far → next word" training examples, train three architectures on the same data, and let a user pick one to generate text word by word.
 
@@ -41,13 +28,13 @@ The project covers the full workflow: text cleaning → tokenization → sequenc
 
 ---
 
-## 📸 Screenshots
+## 🖼️ Preview
 
 <table>
   <tr>
     <td width="50%" align="center">
       <b>🖥️ App Interface</b><br/><br/>
-      <img src="./assets/screenshot1.png" alt="Quote Generator interface" width="100%" />
+      <img src="./assets/screenshot1.png" alt="Quote Predictor Studio interface" width="100%" />
     </td>
     <td width="50%" align="center">
       <b>✨ Generated Quote</b><br/><br/>
@@ -58,16 +45,17 @@ The project covers the full workflow: text cleaning → tokenization → sequenc
 
 ---
 
-## ✨ Features
+## 🎛️ Features
 
-- **Seed text input:** type the start of a quote (for example, *"the purpose of life is"*).
-- **Model selection:** switch between Vanilla RNN, LSTM and GRU and compare their output on the same seed.
-- **Length control:** choose how many words to generate.
-- **Responsive dark UI:** a glassmorphism theme with gradients, working on desktop and mobile.
+- **Seed text input:** type the start of a quote (default: *"the purpose of life is"*).
+- **Model selection:** switch between LSTM, GRU and Vanilla RNN and compare their output on the same seed.
+- **Length control:** a slider for how many words to generate (5 to 40, in steps of 5).
+- **Studio Metrics cards:** vocabulary size, maximum sequence length, embedding size (50), hidden units (128) and number of models, read from the loaded model files.
+- **Dark UI:** a custom purple and pink theme (Playfair Display and Inter fonts) written as CSS inside `app.py`.
 
 ---
 
-## 🧠 Models
+## 🧬 The three models
 
 All three models share the same structure and differ only in the recurrent layer.
 
@@ -80,7 +68,7 @@ All three models share the same structure and differ only in the recurrent layer
 ```text
 ┌─────────────────────────────────────────┐
 │  Embedding Layer                        │
-│  vocab_size = 10,000  →  dim = 50       │
+│  vocabulary  →  dim = 50                │
 └──────────────────┬──────────────────────┘
                    │
 ┌──────────────────▼──────────────────────┐
@@ -90,13 +78,13 @@ All three models share the same structure and differ only in the recurrent layer
                    │
 ┌──────────────────▼──────────────────────┐
 │  Dense Layer                            │
-│  units = 10,000  →  softmax             │
+│  units = vocabulary size  →  softmax    │
 └─────────────────────────────────────────┘
 ```
 
 ---
 
-## 🔄 Training Pipeline
+## 🏋️ How it was trained
 
 | Step | What was done |
 |---|---|
@@ -124,7 +112,7 @@ All three models share the same structure and differ only in the recurrent layer
 
 ---
 
-## 🛠️ Tech Stack
+## 🧱 Built with
 
 | Layer | Technology |
 |:-----:|:-----------|
@@ -136,7 +124,7 @@ All three models share the same structure and differ only in the recurrent layer
 
 ---
 
-## 🗂️ Project Structure
+## 📁 What is in the repo
 
 ```text
 Quote-Predictor/
@@ -160,7 +148,7 @@ Quote-Predictor/
 
 ---
 
-## 🚀 Run Locally
+## ▶️ Run it yourself
 
 ```bash
 # 1. Clone the repository
@@ -184,36 +172,36 @@ The app opens at `http://localhost:8501`.
 
 ---
 
-## ⚠️ Limitations
+## 🚧 Limitations
 
 - Generated quotes are **not evaluated with a metric** (no perplexity or human rating), only by reading them.
 - Large train/validation gap: the models memorise training quotes, so output can echo phrases from the dataset.
-- Word-level vocabulary of 10,000 words, so rare words are dropped.
+- Word-level vocabulary: a seed word the tokenizer has never seen is ignored, and a seed made only of unseen words produces no output.
 - One small dataset (3,038 quotes) and a single training run per model, so small differences between the models are not reliable.
-- Text is generated one word at a time from the model's predictions, with no temperature or beam search yet.
+- Text is generated one word at a time by always taking the single most likely next word (`argmax`). There is no temperature or sampling, so the same seed and model always give the same output, and the text can drift into repetition.
+- Every generated word runs the model on an input padded to 745 tokens, so longer outputs take noticeably longer.
 
-## 🔭 Future Improvements
+## 🔮 What I would do next
 
 - Early stopping, dropout and regularisation to reduce overfitting; plot train and validation curves.
 - Evaluate with perplexity on a held-out set.
-- Temperature control and beam search for more varied, better text.
+- Temperature or top-k sampling, and beam search, for more varied, better text.
 - Compare against a small Transformer on the same data.
 - Download generated quotes as text or as an image.
 
 ---
 
-## 🤝 Connect
+## 👋 Say hello
 
 <div align="center">
 
-<a href="https://www.linkedin.com/in/adarsh--ssingh/"><img src="https://img.shields.io/badge/LinkedIn-Adarsh_Singh-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-<a href="https://github.com/Adarsh-SSingh"><img src="https://img.shields.io/badge/GitHub-Adarsh--SSingh-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
-<a href="mailto:adarshsingh748263@gmail.com"><img src="https://img.shields.io/badge/Email-Say_Hello-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+<a href="https://www.linkedin.com/in/adarsh--ssingh/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+<a href="https://github.com/Adarsh-SSingh"><img src="https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white" alt="GitHub" /></a>
+<a href="mailto:adarshsingh748263@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=flat&logo=gmail&logoColor=white" alt="Email" /></a>
 
 <br/><br/>
 
-If this project helped you, consider giving it a ⭐
+*Built by Adarsh Singh with a lot of epochs.*
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:8b5cf6,50:6d28d9,100:0f0c29&height=90&section=footer&text=Thanks%20for%20visiting&fontSize=24&fontColor=ffffff&animation=fadeIn&fontAlignY=65" width="100%" alt="Footer" />
 
 </div>
