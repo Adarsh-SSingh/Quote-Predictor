@@ -203,5 +203,8 @@ The app opens at `http://localhost:8501`.
 
 *Built by Adarsh Singh with a lot of epochs.*
 
+<br/>
+
+<img src="assets/footer.svg" width="100%" alt="Thanks for visiting" />
 
 </div>
