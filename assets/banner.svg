@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-label="Quote Predictor Studio">
+  <defs>
+    <radialGradient id="g1" cx="0.5" cy="0" r="0.8"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0.28"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="1" cy="1" r="0.6"><stop offset="0" stop-color="#ec4899" stop-opacity="0.18"/><stop offset="1" stop-color="#ec4899" stop-opacity="0"/></radialGradient>
+    <linearGradient id="t" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#ec4899"/>
+      <animate attributeName="x1" values="0;-0.6;0" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="1;0.4;1" dur="6s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#ec4899"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+    <path id="path" d="M170 205 H1030"/>
+  </defs>
+  <rect width="1200" height="280" fill="#0a0a0f"/>
+  <rect width="1200" height="280" fill="url(#g1)"/>
+  <rect width="1200" height="280" fill="url(#g2)"/>
+
+  <text x="600" y="38" text-anchor="middle" fill="#a78bfa" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="5">&#9670; NEURAL TEXT GENERATION</text>
+  <text x="600" y="112" text-anchor="middle" fill="url(#t)" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-size="68" font-weight="800">Quote Predictor Studio</text>
+
+  <!-- pipeline -->
+  <rect x="170" y="204" width="860" height="2" fill="url(#line)" fill-opacity="0.5"/>
+  <g font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e5e5f0" text-anchor="middle">
+    <g transform="translate(60 182)"><rect width="150" height="46" rx="23" fill="#14141f" stroke="#8b5cf6" stroke-opacity="0.6"/><text x="75" y="29">seed text</text></g>
+    <g transform="translate(310 182)"><rect width="170" height="46" rx="23" fill="#14141f" stroke="#8b5cf6" stroke-opacity="0.6"/><text x="85" y="29">tokenize + pad</text></g>
+    <g transform="translate(580 182)"><rect width="250" height="46" rx="23" fill="#14141f" stroke="#ec4899" stroke-opacity="0.7"/><text x="125" y="29">LSTM &#183; GRU &#183; RNN</text></g>
+    <g transform="translate(930 182)"><rect width="210" height="46" rx="23" fill="#14141f" stroke="#8b5cf6" stroke-opacity="0.6"/><text x="105" y="29">next word</text></g>
+  </g>
+  <!-- moving token -->
+  <g>
+    <circle r="9" fill="#ec4899" filter="url(#glow)"/>
+    <circle r="5" fill="#fff"/>
+    <animateMotion dur="4.5s" repeatCount="indefinite" rotate="auto"><mpath href="#path"/></animateMotion>
+  </g>
+  <!-- loop arrow label -->
+  <text x="600" y="262" text-anchor="middle" fill="#6b7280" font-family="Consolas, 'Courier New', monospace" font-size="14">append the word, repeat</text>
+</svg>
